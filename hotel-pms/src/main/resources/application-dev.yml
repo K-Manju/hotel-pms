@@ -1,0 +1,20 @@
+# Dev profile: uses in-memory H2 database so the project runs out-of-the-box
+# without needing MySQL installed. Switch to the default profile (application.yml)
+# to use MySQL in production.
+spring:
+  datasource:
+    url: jdbc:h2:mem:hotelpms;DB_CLOSE_DELAY=-1
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
